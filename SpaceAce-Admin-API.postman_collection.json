@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "SpaceAce Admin API",
+    "description": "Collection API endpoints pour l'application SpaceAce Admin",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Parkings",
+      "item": [
+        {
+          "name": "GET - Tous les parkings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/parkings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "parkings"]
+            }
+          }
+        },
+        {
+          "name": "GET - Parking par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/parkings/41",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "parkings", "41"]
+            }
+          }
+        },
+        {
+          "name": "POST - Créer un parking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 44,\n  \"name\": \"Nouveau Parking\",\n  \"address\": \"Rue Example, Casablanca\",\n  \"latitude\": 33.5731,\n  \"longitude\": -7.5898,\n  \"type\": \"PUBLIC\",\n  \"status\": \"A\",\n  \"is_open\": \"Y\",\n  \"base_price\": \"7 DHS/H\",\n  \"description\": \"Description du parking\",\n  \"access_hours\": {\n    \"is24_7\": true,\n    \"description\": \"Ouvert 24h/24\",\n    \"access_range\": []\n  },\n  \"total_spots\": {\n    \"floors\": 1,\n    \"vehicles\": {\n      \"car\": {\n        \"capacity\": 100,\n        \"available\": 50,\n        \"electric\": 10,\n        \"shadow\": 80\n      }\n    }\n  },\n  \"rating\": {\n    \"average_rating\": 4.0,\n    \"total_reviews\": 100\n  },\n  \"tariff\": {\n    \"tariff_types\": [\"HOURLY\"],\n    \"car\": {\n      \"vehicle_type\": \"CAR\",\n      \"currency_code\": \"MAD\",\n      \"grace_period_minutes\": 15,\n      \"lost_ticket_fee\": 50,\n      \"max_stay_hours\": 24,\n      \"hourly_rates\": [\n        {\n          \"from_hour\": 0,\n          \"to_hour\": 1,\n          \"price\": 7\n        },\n        {\n          \"from_hour\": 1,\n          \"to_hour\": 24,\n          \"price\": 5\n        }\n      ],\n      \"period_rates\": []\n    }\n  },\n  \"supported_categories\": [\n    {\n      \"id\": 79,\n      \"name\": \"Voiture\",\n      \"icon_url\": \"https://www.otoparking.com/parking/icons/vehicles/car.png\",\n      \"vehicle_type\": \"car\"\n    }\n  ],\n  \"services_by_vehicle\": [],\n  \"multimedia\": {\n    \"images\": [],\n    \"videos\": []\n  },\n  \"features\": [],\n  \"contacts\": {\n    \"phone_landline\": \"05223344\",\n    \"phone_gsm\": \"0612345678\",\n    \"phone_whatsapp\": \"212612345678\",\n    \"email\": \"contact@parking.ma\",\n    \"office_address\": \"Bureau, Casablanca\"\n  },\n  \"special_offers\": [],\n  \"totalPlaces\": 100,\n  \"availablePlaces\": 50,\n  \"rules_and_policies\": \"https://example.com/terms\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/parkings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "parkings"]
+            }
+          }
+        },
+        {
+          "name": "PUT - Modifier un parking",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Parking Maarif Central - Mis à jour\",\n  \"base_price\": \"6 DHS/H\",\n  \"availablePlaces\": 50\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/parkings/41",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "parkings", "41"]
+            }
+          }
+        },
+        {
+          "name": "DELETE - Supprimer un parking",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/parkings/41",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "parkings", "41"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["health"]
+        }
+      }
+    }
+  ]
+}
